@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:portfolio/core/utils/app_extensions.dart';
 import 'package:universal_html/html.dart' as html;
+import 'package:portfolio/core/services/firebase_service.dart';
 
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_enums.dart';
@@ -47,6 +48,9 @@ class SocialMediaIconBtn extends StatelessWidget {
         padding: const EdgeInsets.all(15),
       ),
       onPressed: () {
+        // Log click to Firebase!
+        FirebaseService.instance
+            .logLinkClick(link ?? 'Unknown Link', link ?? '');
         html.window.open(link!, '_blank');
       },
       child: Icon(
@@ -77,7 +81,9 @@ class MobileIconBtn extends StatelessWidget {
           SvgPicture.asset(
             icon,
           ),
-          const SizedBox(width: 10,),
+          const SizedBox(
+            width: 10,
+          ),
           Text(
             phone,
             style: context.width < DeviceType.mobile.getMaxWidth()

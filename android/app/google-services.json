@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "969225705094",
+    "firebase_url": "https://testing-a0f5d-default-rtdb.firebaseio.com",
+    "project_id": "testing-a0f5d",
+    "storage_bucket": "testing-a0f5d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969225705094:android:cb48ced084c4b21b8aa307",
+        "android_client_info": {
+          "package_name": "com.example.portfolio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5hojiPiYdfnG5Vny7HtlgtT3h93-czDM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

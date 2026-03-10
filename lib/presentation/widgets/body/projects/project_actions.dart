@@ -4,6 +4,7 @@ import 'package:portfolio/data/models/project.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
 import 'package:universal_html/html.dart' as html;
+import 'package:portfolio/core/services/firebase_service.dart';
 
 class ProjectActions extends StatelessWidget {
   const ProjectActions({super.key, required this.project});
@@ -23,6 +24,8 @@ class ProjectActions extends StatelessWidget {
                 label: 'Preview',
                 backgroundColor: AppColors.primaryColor,
                 onPressed: () {
+                  FirebaseService.instance.logLinkClick(
+                      'Project Preview: ${project.name}', project.previewLink!);
                   html.window.open(project.previewLink!, '_blank');
                 },
               ),
@@ -34,6 +37,9 @@ class ProjectActions extends StatelessWidget {
                 label: 'Github',
                 borderColor: AppColors.primaryColor,
                 onPressed: () {
+                  FirebaseService.instance.logLinkClick(
+                      'Project Github: ${project.name}',
+                      project.githubRepoLink!);
                   html.window.open(project.githubRepoLink!, '_blank');
                 },
               ),
@@ -47,6 +53,9 @@ class ProjectActions extends StatelessWidget {
                 label: 'Play store',
                 borderColor: AppColors.primaryColor,
                 onPressed: () {
+                  FirebaseService.instance.logLinkClick(
+                      'Project Play Store: ${project.name}',
+                      project.googlePlay!);
                   html.window.open(project.googlePlay!, '_blank');
                 },
               ),
@@ -68,6 +77,9 @@ class ProjectActions extends StatelessWidget {
                 label: 'Download Apk',
                 borderColor: AppColors.primaryColor,
                 onPressed: () {
+                  FirebaseService.instance.logLinkClick(
+                      'Project Download APK: ${project.name}',
+                      project.driveUrl!);
                   html.window.open(project.driveUrl!, '_blank');
                 },
               ),
@@ -82,6 +94,8 @@ class ProjectActions extends StatelessWidget {
                 label: 'App Store',
                 borderColor: AppColors.primaryColor,
                 onPressed: () {
+                  FirebaseService.instance.logLinkClick(
+                      'Project App Store: ${project.name}', project.appStore!);
                   html.window.open(project.appStore!, '_blank');
                 },
               ),
