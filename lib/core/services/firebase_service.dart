@@ -9,16 +9,20 @@ class FirebaseService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   /// Log when a user visits the website
-  Future<void> logWebsiteVisit() async {
+  Future<void> logWebsiteVisit({String? email}) async {
     try {
       // Log to Firebase Analytics (great for aggregate data)
-      await _analytics.logEvent(name: 'website_visit');
+      await _analytics.logEvent(
+        name: 'website_visit',
+        parameters: email != null ? {'user_email': email} : null,
+      );
       await _analytics.logAppOpen();
 
-      // (Optional) Store explicitly in Firestore (great if you want to see exactly how many row entries)
+      // Store explicitly in Firestore (great if you want to see exactly how many row entries)
       await _firestore.collection('website_visits').add({
+        'email': email ?? 'anonymous',
         'visitedAt': FieldValue.serverTimestamp(),
-        // You could also track other info like browser or os if needed
+        'platform': 'web',
       });
       print('Visit logged to Firebase successfully.');
     } catch (e) {

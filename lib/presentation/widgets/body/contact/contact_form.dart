@@ -3,6 +3,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:mailer/mailer.dart';
 import 'package:mailer/smtp_server.dart';
 
+import '../../../../core/services/firebase_service.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_enums.dart';
 import '../../../../core/utils/app_extensions.dart';
@@ -51,7 +52,8 @@ class _ContactFormState extends State<ContactForm> {
       ..from = Address(username, 'Your Name')
       ..recipients.add(_emailController.text)
       ..subject = _subjectController.text
-      ..text = 'Name: ${_nameController.text}\n\nMessage: ${_messageController.text}';
+      ..text =
+          'Name: ${_nameController.text}\n\nMessage: ${_messageController.text}';
 
     try {
       await send(message, smtpServer);
@@ -93,7 +95,8 @@ class _ContactFormState extends State<ContactForm> {
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter your email';
-                } else if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(value)) { // Corrected regex
+                } else if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(value)) {
+                  // Corrected regex
                   return 'Please enter a valid email address';
                 }
                 return null;
@@ -126,6 +129,9 @@ class _ContactFormState extends State<ContactForm> {
               onPressed: () {
                 if (_formKey.currentState?.validate() ?? false) {
                   _sendEmail();
+                  // Log the known visitor email when they contact you
+                  FirebaseService.instance
+                      .logWebsiteVisit(email: _emailController.text);
                 }
               },
               backgroundColor: AppColors.primaryColor,

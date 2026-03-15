@@ -1,1 +1,41 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"testing-a0f5d","appId":"1:969225705094:android:cb48ced084c4b21b8aa307","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"testing-a0f5d","appId":"1:969225705094:ios:06b22076b331d32e8aa307","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"macos":{"default":{"projectId":"testing-a0f5d","appId":"1:969225705094:ios:06b22076b331d32e8aa307","uploadDebugSymbols":false,"fileOutput":"macos/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"testing-a0f5d","configurations":{"android":"1:969225705094:android:cb48ced084c4b21b8aa307","ios":"1:969225705094:ios:06b22076b331d32e8aa307","macos":"1:969225705094:ios:06b22076b331d32e8aa307","web":"1:969225705094:web:80017121391903048aa307","windows":"1:969225705094:web:a72b4fdd7c1553958aa307"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "testing-a0f5d",
+          "appId": "1:969225705094:android:cb48ced084c4b21b8aa307",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "testing-a0f5d",
+          "appId": "1:969225705094:ios:06b22076b331d32e8aa307",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "testing-a0f5d",
+          "appId": "1:969225705094:ios:06b22076b331d32e8aa307",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "testing-a0f5d",
+          "configurations": {
+            "android": "1:969225705094:android:cb48ced084c4b21b8aa307",
+            "ios": "1:969225705094:ios:06b22076b331d32e8aa307",
+            "macos": "1:969225705094:ios:06b22076b331d32e8aa307",
+            "web": "1:969225705094:web:80017121391903048aa307",
+            "windows": "1:969225705094:web:a72b4fdd7c1553958aa307"
+          }
+        }
+      }
+    }
+  }
+}
