@@ -6,12 +6,14 @@ abstract class AppStyles {
   static TextStyle s52 = TextStyle(
     color: AppColors.white,
     fontSize: 52,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.bold,
+    letterSpacing: -1.5,
   );
   static TextStyle s32 = TextStyle(
-    color: AppColors.primaryColor,
+    color: AppColors.white,
     fontSize: 32,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.bold,
+    letterSpacing: -0.5,
   );
   static TextStyle s28 = TextStyle(
     color: AppColors.primaryColor,
@@ -24,14 +26,16 @@ abstract class AppStyles {
     fontWeight: FontWeight.w600,
   );
   static TextStyle s18 = TextStyle(
-    color: AppColors.white,
+    color: AppColors.lightColor,
     fontSize: 18,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.normal,
+    height: 1.6,
   );
   static TextStyle s17 = TextStyle(
-    color: AppColors.white,
+    color: AppColors.lightColor,
     fontSize: 17,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.normal,
+    height: 1.5,
   );
 
   static TextStyle s16 = TextStyle(
@@ -40,7 +44,7 @@ abstract class AppStyles {
     fontWeight: FontWeight.w600,
   );
   static TextStyle s14 = TextStyle(
-    color: AppColors.white,
+    color: AppColors.lowPriority,
     fontSize: 14,
     fontWeight: FontWeight.w500,
   );

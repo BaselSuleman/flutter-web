@@ -37,7 +37,9 @@ class IntoActions extends StatelessWidget {
     ];
     return context.width < DeviceType.ipad.getMaxWidth()
         ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: context.width < DeviceType.mobile.getMaxWidth()
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
             children: actions,
           )
         : Row(

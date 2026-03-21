@@ -15,39 +15,64 @@ class ProjectItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: AppColors.primaryLight,
+        borderRadius: BorderRadius.circular(24),
+        color: AppColors.primaryLight.withOpacity(0.5),
+        border: Border.all(
+          color: AppColors.primaryColor.withOpacity(0.1),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: List.generate(
-              project.imageUrl.length,
-              (index) {
-                return ProjectImage(imageUrl: project.imageUrl[index]);
-              },
+          SizedBox(
+            height: 220,
+            width: double.infinity,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: project.imageUrl.map((url) {
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: SizedBox(
+                      width: 150, // Fixed width for images in the scrollable row
+                      child: ProjectImage(imageUrl: url),
+                    ),
+                  );
+                }).toList(),
+              ),
             ),
           ),
-          const SizedBox(height: 16),
-          FittedBox(
-            child: Text(
-              project.name,
-              style: AppStyles.s24.copyWith(color: AppColors.primaryColor),
+          const SizedBox(height: 24),
+          Text(
+            project.name,
+            style: AppStyles.s24.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Expanded(
             child: Text(
               project.description,
-              style: AppStyles.s18,
-              maxLines: 6,
+              style: AppStyles.s14.copyWith(
+                color: AppColors.lowPriority,
+                height: 1.5,
+              ),
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(height: 10),
-          // if (project.previewLink != null || project.githubRepoLink != null)
+          const SizedBox(height: 20),
           ProjectActions(project: project)
         ],
       ),

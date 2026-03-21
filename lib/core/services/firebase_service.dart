@@ -12,11 +12,15 @@ class FirebaseService {
   Future<void> logWebsiteVisit({String? email}) async {
     try {
       // Log to Firebase Analytics (great for aggregate data)
-      await _analytics.logEvent(
-        name: 'website_visit',
-        parameters: email != null ? {'user_email': email} : null,
-      );
-      await _analytics.logAppOpen();
+      try {
+        await _analytics.logEvent(
+          name: 'website_visit',
+          parameters: email != null ? {'user_email': email} : null,
+        );
+        await _analytics.logAppOpen();
+      } catch (e) {
+        print('Analytics blocked or failed: $e');
+      }
 
       // Store explicitly in Firestore (great if you want to see exactly how many row entries)
       await _firestore.collection('website_visits').add({

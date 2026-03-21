@@ -19,8 +19,22 @@ class CircleImageBorder extends StatelessWidget {
       width: responsiveSize.getSize()! - 40.0,
       height: responsiveSize.getSize()! - 40,
       decoration: BoxDecoration(
-        color: AppColors.primaryColor,
         shape: BoxShape.circle,
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primaryColor,
+            AppColors.secondaryColor,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withOpacity(0.3),
+            blurRadius: 60,
+            spreadRadius: 10,
+          ),
+        ],
       ),
     );
   }

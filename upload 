@@ -1,0 +1,11 @@
+flutter build web --base-href /flutter-web/
+
+cd build/web
+
+git init
+git add .
+git commit -m "deploy"
+
+git branch -M deploy
+git remote add origin https://github.com/BaselSuleman/flutter-web.git
+git push -f origin deploy

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_enums.dart';
 import '../../../../core/utils/app_extensions.dart';
 import '../../../../core/utils/app_strings.dart';
@@ -11,14 +12,23 @@ class ExperienceInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          AppStrings.numOfExperience,
-          style: context.width < DeviceType.mobile.getMaxWidth()
-              ? AppStyles.s32.copyWith(fontSize: 48)
-              : AppStyles.s32.copyWith(fontSize: 96),
+        ShaderMask(
+          shaderCallback: (bounds) => LinearGradient(
+            colors: [
+              AppColors.primaryColor,
+              AppColors.secondaryColor,
+            ],
+          ).createShader(bounds),
+          child: Text(
+            AppStrings.numOfExperience,
+            style: context.width < DeviceType.mobile.getMaxWidth()
+                ? AppStyles.s32.copyWith(fontSize: 48, color: Colors.white)
+                : AppStyles.s32.copyWith(fontSize: 96, color: Colors.white),
+          ),
         ),
-        const SizedBox(width: 20),
+        const SizedBox(width: 24),
         Flexible(
           child: Text(
             AppStrings.experienceMsg,

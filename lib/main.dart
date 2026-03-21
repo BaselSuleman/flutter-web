@@ -9,12 +9,49 @@ import 'firebase_options.dart';
 import 'portfolio_app.dart';
 
 void main() async {
+  // 1. Ensure bindings are initialized
+  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
-  runApp(const PortfolioApp());
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
 
-  FirebaseService.instance.logWebsiteVisit();
-  await dotenv.load(fileName: ".env");
+  try {
+    // 2. Load environment variables
+    // await dotenv.load(fileName: ".env");
+
+    // 3. Initialize Firebase
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+
+    // 4. Log visit (wrapped in a try-catch so it doesn't crash the app if it fails)
+    try {
+      FirebaseService.instance.logWebsiteVisit();
+    } catch (e) {
+      print("Warning: Failed to log website visit: $e");
+    }
+
+    // 5. Run the actual app
+    runApp(const PortfolioApp());
+
+  } catch (e, stacktrace) {
+    // 6. If anything above completely fails, catch it and show it!
+    print("=== CRITICAL INITIALIZATION ERROR ===");
+    print(e.toString());
+    print(stacktrace.toString());
+
+    // Run a basic error screen so the app doesn't just stay blank
+    runApp(MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              "Initialization Error:\n$e",
+              style: const TextStyle(color: Colors.red, fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    ));
+  }
 }

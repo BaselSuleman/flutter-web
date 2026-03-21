@@ -5,8 +5,6 @@ import 'package:mailer/smtp_server.dart';
 
 import '../../../../core/services/firebase_service.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_enums.dart';
-import '../../../../core/utils/app_extensions.dart';
 import '../../../../core/utils/app_styles.dart';
 import '../../../../core/widgets/custom_button.dart';
 
@@ -69,17 +67,33 @@ class _ContactFormState extends State<ContactForm> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: _getFormWidth(context.width),
+    return Container(
+      padding: const EdgeInsets.all(32),
+      decoration: BoxDecoration(
+        color: AppColors.primaryLight.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: AppColors.primaryColor.withOpacity(0.1),
+          width: 1,
+        ),
+      ),
       child: Form(
         key: _formKey,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Text(
+              'Send a Message',
+              style: AppStyles.s24.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
             TextFormField(
               controller: _nameController,
-              style: AppStyles.s14,
-              decoration: const InputDecoration(labelText: 'Name'),
+              style: AppStyles.s14.copyWith(color: Colors.white),
+              decoration: const InputDecoration(
+                labelText: 'Name',
+                prefixIcon: Icon(Icons.person_outline, size: 20),
+              ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter your name';
@@ -87,26 +101,31 @@ class _ContactFormState extends State<ContactForm> {
                 return null;
               },
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             TextFormField(
               controller: _emailController,
-              style: AppStyles.s14,
-              decoration: const InputDecoration(labelText: 'E-mail'),
+              style: AppStyles.s14.copyWith(color: Colors.white),
+              decoration: const InputDecoration(
+                labelText: 'E-mail',
+                prefixIcon: Icon(Icons.email_outlined, size: 20),
+              ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter your email';
                 } else if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(value)) {
-                  // Corrected regex
                   return 'Please enter a valid email address';
                 }
                 return null;
               },
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             TextFormField(
               controller: _subjectController,
-              style: AppStyles.s14,
-              decoration: const InputDecoration(labelText: 'Subject'),
+              style: AppStyles.s14.copyWith(color: Colors.white),
+              decoration: const InputDecoration(
+                labelText: 'Subject',
+                prefixIcon: Icon(Icons.subject_outlined, size: 20),
+              ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter a subject';
@@ -114,28 +133,29 @@ class _ContactFormState extends State<ContactForm> {
                 return null;
               },
             ),
-            const SizedBox(height: 12),
-            TextField(
+            const SizedBox(height: 16),
+            TextFormField(
               controller: _messageController,
               maxLines: 5,
-              style: AppStyles.s14,
+              style: AppStyles.s14.copyWith(color: Colors.white),
               decoration: const InputDecoration(
                 labelText: 'Type a message here...',
+                alignLabelWithHint: true,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 32),
             CustomButton(
-              label: 'Submit',
+              label: 'Send Message',
+              icon: Icons.send_rounded,
               onPressed: () {
                 if (_formKey.currentState?.validate() ?? false) {
                   _sendEmail();
-                  // Log the known visitor email when they contact you
                   FirebaseService.instance
                       .logWebsiteVisit(email: _emailController.text);
                 }
               },
               backgroundColor: AppColors.primaryColor,
-              width: _getFormWidth(context.width),
+              width: double.infinity,
             ),
           ],
         ),
@@ -143,15 +163,4 @@ class _ContactFormState extends State<ContactForm> {
     );
   }
 
-  double _getFormWidth(double deviceWidth) {
-    if (deviceWidth < DeviceType.mobile.getMaxWidth()) {
-      return deviceWidth;
-    } else if (deviceWidth < DeviceType.ipad.getMaxWidth()) {
-      return deviceWidth / 1.6;
-    } else if (deviceWidth < DeviceType.smallScreenLaptop.getMaxWidth()) {
-      return deviceWidth / 2;
-    } else {
-      return deviceWidth / 2.5;
-    }
-  }
 }

@@ -19,7 +19,7 @@ class ContactSection extends StatelessWidget {
                 Expanded(
                   child: ContactIntro(),
                 ),
-                SizedBox(width: 32),
+                SizedBox(width: 48),
                 // Expanded(child: ContactForm()),
               ],
             )
@@ -27,8 +27,8 @@ class ContactSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ContactIntro(),
-                SizedBox(height: 32),
-                // ContactForm(),
+                SizedBox(height: 48),
+                ContactForm(),
               ],
             ),
     );

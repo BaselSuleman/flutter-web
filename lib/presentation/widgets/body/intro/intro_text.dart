@@ -20,21 +20,34 @@ class IntroText extends StatelessWidget {
         Text(
           AppStrings.helloIM,
           style: context.width < DeviceType.ipad.getMaxWidth()
-              ? AppStyles.s16
-              : AppStyles.s32.copyWith(color: AppColors.white),
+              ? AppStyles.s16.copyWith(color: AppColors.secondaryColor)
+              : AppStyles.s32.copyWith(color: AppColors.secondaryColor, fontWeight: FontWeight.normal),
           textAlign: _getTextAlign(context.width),
           softWrap: true,
         ),
         const SizedBox(height: 6),
-        Text(
-          AppStrings.developerName,
-          style: context.width < DeviceType.ipad.getMaxWidth()
-              ? AppStyles.s24
-              : AppStyles.s52,
-          textAlign: _getTextAlign(context.width),
-          softWrap: true,
+        ShaderMask(
+          shaderCallback: (bounds) {
+            return LinearGradient(
+              colors: [
+                AppColors.primaryColor,
+                AppColors.secondaryColor,
+                Colors.white,
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ).createShader(bounds);
+          },
+          child: Text(
+            AppStrings.developerName,
+            style: context.width < DeviceType.ipad.getMaxWidth()
+                ? AppStyles.s24.copyWith(color: Colors.white, fontSize: 32)
+                : AppStyles.s52.copyWith(color: Colors.white, fontSize: 64),
+            textAlign: _getTextAlign(context.width),
+            softWrap: true,
+          ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         SizedBox(
           width: context.width < DeviceType.mobile.getMaxWidth()
               ? context.width - 20

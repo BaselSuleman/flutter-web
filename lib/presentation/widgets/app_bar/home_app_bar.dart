@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/utils/app_colors.dart';
@@ -16,19 +18,24 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.appBarColor,
-      padding: EdgeInsets.symmetric(
-        horizontal: _getHorizontalPadding(context),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const DeveloperNameBtn(),
-          context.width > DeviceType.ipad.getMaxWidth()
-              ? const HorizontalHeaders()
-              : const CustomMenuBtn()
-        ],
+    return ClipRRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+        child: Container(
+          color: AppColors.appBarColor,
+          padding: EdgeInsets.symmetric(
+            horizontal: _getHorizontalPadding(context),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const DeveloperNameBtn(),
+              context.width > DeviceType.ipad.getMaxWidth()
+                  ? const HorizontalHeaders()
+                  : const CustomMenuBtn()
+            ],
+          ),
+        ),
       ),
     );
   }

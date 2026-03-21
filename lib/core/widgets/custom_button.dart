@@ -31,9 +31,14 @@ class CustomButton extends StatelessWidget {
       width: width,
       child: OutlinedButton(
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          side: borderColor == null ? null : BorderSide(color: borderColor!),
-          backgroundColor: backgroundColor,
+        style: OutlinedButton.styleFrom(
+          side: borderColor == null ? BorderSide.none : BorderSide(color: borderColor!),
+          backgroundColor: backgroundColor ?? Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          elevation: backgroundColor != null ? 8 : 0,
+          shadowColor: backgroundColor?.withOpacity(0.5),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

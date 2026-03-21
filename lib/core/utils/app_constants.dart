@@ -20,7 +20,7 @@ abstract class AppConstants {
   ];
   static const List<Project> projects = [
     Project(
-      name: 'سلامة الدكتور',
+      name: 'Salama Doctor',
       description:
           'Salama Doctor is a smart healthcare platform designed to help doctors manage their clinics and connect with patients easily and efficiently. The application simplifies appointment scheduling, patient management, and communication, allowing healthcare providers to deliver better services while saving time and reducing waiting queues.',
       appStore:
@@ -34,13 +34,13 @@ abstract class AppConstants {
       ],
     ),
     Project(
-      name: 'سلامة',
+      name: 'Salama',
       description:
-      'Salama is a healthcare platform designed to help patients easily find the right doctors and book medical appointments quickly and conveniently. The app connects users with trusted healthcare providers, making it easier to access medical services without long waiting times.',
+          'Salama is a healthcare platform designed to help patients easily find the right doctors and book medical appointments quickly and conveniently. The app connects users with trusted healthcare providers, making it easier to access medical services without long waiting times.',
       appStore:
-      "https://apps.apple.com/us/app/%D8%B3%D9%84%D8%A7%D9%85%D8%A9/id6757387001",
+          "https://apps.apple.com/us/app/%D8%B3%D9%84%D8%A7%D9%85%D8%A9/id6757387001",
       googlePlay:
-      "https://play.google.com/store/apps/details?id=app.technolanes.salama",
+          "https://play.google.com/store/apps/details?id=app.technolanes.salama",
       imageUrl: [
         "assets/apps/salama1.png",
         "assets/apps/salama2.png",
@@ -88,32 +88,34 @@ abstract class AppConstants {
       ],
     ),
     Project(
-      name: 'ActionZ',
+      name: 'DentAll',
       description:
-          'ActionZ" is a dynamic mobile application that serves as your ultimate guide to a world of exciting events and activities. Discover, plan, and engage in a wide array of experiences, from local happenings to global adventures.',
+          'Dentall is Iraq’s first app for buying dental supplies and equipment from trusted brands, with features for ads, jobs, and courses—all in one easy platform.',
+      appStore: "https://apps.apple.com/us/app/dentall/id6751957204",
       googlePlay:
-          "https://play.google.com/store/apps/details?id=com.actionZ.project&pli=1",
+          "https://play.google.com/store/apps/details?id=com.technolanes.pureDent",
       imageUrl: [
-        "assets/apps/actionz1.webp",
-        "assets/apps/actionz2.webp",
-        "assets/apps/actionz3.webp",
+        "assets/apps/dental1.png",
+        "assets/apps/dental2.png",
+        "assets/apps/dental3.png",
       ],
     ),
     Project(
-      name: 'Infinity',
+      name: 'المحطة لخطوط النقل',
       description:
-          'Infinity Wave is your one-stop shopping destination, making it easy for customers to find and buy their favorite products across various categories. Our mission is simple - to provide you with the best prices and irresistible offers.',
+          'Al-Mahatta is an Iraqi app for organizing student transport with safe, reliable trips, schedules, and tracking ,is a student transport app offering safe rides, schedules, and live tracking.',
       googlePlay:
-          "https://play.google.com/store/apps/details?id=infinity.wave.app&pli=1",
-      appStore: "https://apps.apple.com/us/app/infinity-wave/id6478120153",
+          "https://play.google.com/store/apps/details?id=app.technolanes.the_station",
+      appStore: "https://apps.apple.com/us/app/%D8%A7%D9%84%D9%85%D8%AD%D8%B7%D8%A9-%D9%84%D8%AE%D8%B7%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D9%82%D9%84/id6756845638",
       imageUrl: [
-        "assets/apps/infinity1.webp",
-        "assets/apps/infinity2.webp",
-        "assets/apps/infinity3.webp",
+        "assets/apps/mahta1.png",
+        "assets/apps/mahta2.png",
+        "assets/apps/mahta3.png",
       ],
     ),
     Project(
       name: 'Quick Order',
+      appStore: "https://apps.apple.com/us/app/quick-order-app/id6444898814",
       description:
           'Quick Order is a revolutionary mobile application designed to streamline the process of managing pharmaceutical inventory and purchasing for pharmacies',
       googlePlay:

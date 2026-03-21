@@ -10,15 +10,30 @@ class ProjectImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Flexible(
-      flex: 2,
-      fit: FlexFit.tight,
-      child: Image.asset(
-        imageUrl,
-        fit: BoxFit.contain,
-        height: 200,
-        width: 200,
-      ),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: _buildImage(),
     );
+  }
+
+  Widget _buildImage() {
+    if (imageUrl.startsWith('http')) {
+      return CachedNetworkImage(
+        imageUrl: imageUrl,
+        fit: BoxFit.cover,
+        placeholder: (context, url) => Container(
+          color: AppColors.primaryLight,
+          child: const Center(
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+        errorWidget: (context, url, error) => const Icon(Icons.error),
+      );
+    } else {
+      return Image.asset(
+        imageUrl,
+        fit: BoxFit.cover,
+      );
+    }
   }
 }
