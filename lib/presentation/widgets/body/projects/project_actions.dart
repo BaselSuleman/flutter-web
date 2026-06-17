@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/data/models/project.dart';
+import 'package:universal_html/html.dart' as html;
+import 'package:portfolio/core/services/firebase_service.dart';
 
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
-import 'package:universal_html/html.dart' as html;
-import 'package:portfolio/core/services/firebase_service.dart';
 
 class ProjectActions extends StatelessWidget {
   const ProjectActions({super.key, required this.project});
@@ -13,95 +13,49 @@ class ProjectActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Flexible(
-      fit: FlexFit.tight,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          if (project.previewLink != null)
-            Expanded(
-              child: CustomButton(
-                label: 'Preview',
-                backgroundColor: AppColors.primaryColor,
-                onPressed: () {
-                  FirebaseService.instance.logLinkClick(
-                      'Project Preview: ${project.name}', project.previewLink!);
-                  html.window.open(project.previewLink!, '_blank');
-                },
-              ),
-            ),
-          if (project.githubRepoLink != null) ...[
-            if (project.previewLink != null) const SizedBox(width: 18),
-            Expanded(
-              child: CustomButton(
-                label: 'Github',
-                borderColor: AppColors.primaryColor,
-                onPressed: () {
-                  FirebaseService.instance.logLinkClick(
-                      'Project Github: ${project.name}',
-                      project.githubRepoLink!);
-                  html.window.open(project.githubRepoLink!, '_blank');
-                },
-              ),
-            ),
-          ],
-          if (project.googlePlay != null) ...[
-            if (project.previewLink != null || project.githubRepoLink != null)
-              const SizedBox(width: 18),
-            Expanded(
-              child: CustomButton(
-                label: 'Play store',
-                borderColor: AppColors.primaryColor,
-                onPressed: () {
-                  FirebaseService.instance.logLinkClick(
-                      'Project Play Store: ${project.name}',
-                      project.googlePlay!);
-                  html.window.open(project.googlePlay!, '_blank');
-                },
-              ),
-            ),
-          ],
-          // if (project.previewLink == null &&
-          //     project.githubRepoLink == null &&
-          //     project.googlePlay == null)
-          //   Expanded(
-          //     child: CustomButton(
-          //       label: 'No actions available',
-          //       borderColor: AppColors.primaryColor,
-          //       onPressed: () {},
-          //     ),
-          //   ),
-          if (project.driveUrl != null)
-            Expanded(
-              child: CustomButton(
-                label: 'Download Apk',
-                borderColor: AppColors.primaryColor,
-                onPressed: () {
-                  FirebaseService.instance.logLinkClick(
-                      'Project Download APK: ${project.name}',
-                      project.driveUrl!);
-                  html.window.open(project.driveUrl!, '_blank');
-                },
-              ),
-            ),
-          if (project.appStore != null)
-            const SizedBox(
-              width: 20,
-            ),
-          if (project.appStore != null)
-            Expanded(
-              child: CustomButton(
-                label: 'App Store',
-                borderColor: AppColors.primaryColor,
-                onPressed: () {
-                  FirebaseService.instance.logLinkClick(
-                      'Project App Store: ${project.name}', project.appStore!);
-                  html.window.open(project.appStore!, '_blank');
-                },
-              ),
-            )
-        ],
-      ),
-    );
+    // Priority order; the first available action becomes the primary (filled).
+    final actions = <_Action>[
+      if (project.previewLink != null)
+        _Action('Preview', project.previewLink!, 'Preview'),
+      if (project.appStore != null)
+        _Action('App Store', project.appStore!, 'App Store'),
+      if (project.googlePlay != null)
+        _Action('Play Store', project.googlePlay!, 'Play Store'),
+      if (project.githubRepoLink != null)
+        _Action('Github', project.githubRepoLink!, 'Github'),
+      if (project.driveUrl != null)
+        _Action('Download Apk', project.driveUrl!, 'Download APK'),
+    ];
+
+    if (actions.isEmpty) return const SizedBox.shrink();
+
+    final buttons = <Widget>[];
+    for (var i = 0; i < actions.length; i++) {
+      final a = actions[i];
+      buttons.add(
+        Expanded(
+          child: CustomButton(
+            label: a.label,
+            backgroundColor: i == 0 ? AppColors.primaryColor : null,
+            borderColor: i == 0 ? null : AppColors.border,
+            onPressed: () {
+              FirebaseService.instance
+                  .logLinkClick('Project ${a.logName}: ${project.name}', a.url);
+              html.window.open(a.url, '_blank');
+            },
+          ),
+        ),
+      );
+      if (i != actions.length - 1) buttons.add(const SizedBox(width: 12));
+    }
+
+    return Row(crossAxisAlignment: CrossAxisAlignment.center, children: buttons);
   }
+}
+
+class _Action {
+  const _Action(this.label, this.url, this.logName);
+  final String label;
+  final String url;
+  final String logName;
 }

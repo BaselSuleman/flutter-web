@@ -21,6 +21,17 @@ extension MediaQueryExtension on BuildContext {
   Size get _size => MediaQuery.of(this).size;
   double get width => _size.width;
   double get height => _size.height;
+
+  /// Shared page horizontal gutter. Kept modest so content uses most of the
+  /// viewport width; the app bar and body use this same value so their edges
+  /// line up. (Replaces the old 8% gutter that left huge side margins.)
+  double get hPadding {
+    final w = width;
+    if (w < 480) return 20;
+    if (w < 768) return 28;
+    if (w < 1024) return 32;
+    return 40;
+  }
 }
 
 extension DeviceTypeExtension on DeviceType {

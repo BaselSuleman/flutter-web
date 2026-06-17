@@ -22,29 +22,33 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
         child: Container(
-          color: AppColors.appBarColor,
-          padding: EdgeInsets.symmetric(
-            horizontal: _getHorizontalPadding(context),
+          decoration: BoxDecoration(
+            color: AppColors.appBarColor,
+            border: Border(
+              bottom: BorderSide(color: AppColors.border),
+            ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const DeveloperNameBtn(),
-              context.width > DeviceType.ipad.getMaxWidth()
-                  ? const HorizontalHeaders()
-                  : const CustomMenuBtn()
-            ],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppConstants.maxContentWidth,
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.hPadding),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const DeveloperNameBtn(),
+                    context.width > DeviceType.smallScreenLaptop.getMaxWidth()
+                        ? const HorizontalHeaders()
+                        : const CustomMenuBtn()
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),
     );
-  }
-
-  double _getHorizontalPadding(BuildContext context) {
-    if (context.width < DeviceType.ipad.getMaxWidth()) {
-      return context.width * .03;
-    } else {
-      return context.width * .08;
-    }
   }
 }

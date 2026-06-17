@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/scroll_reveal.dart';
 import 'projects_grid.dart';
 import 'projects_intro.dart';
 
@@ -9,12 +10,12 @@ class ProjectsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.only(bottom: 80),
+      padding: EdgeInsets.symmetric(vertical: 80),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ProjectsIntro(),
-          SizedBox(height: 52),
+          RevealOnScroll(child: ProjectsIntro()),
+          SizedBox(height: 48),
           ProjectsGrid(),
         ],
       ),

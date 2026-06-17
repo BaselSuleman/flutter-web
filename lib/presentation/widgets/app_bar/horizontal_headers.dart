@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:universal_html/html.dart' as html;
 
+import '../../../core/services/firebase_service.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_enums.dart';
-import '../../../core/utils/app_styles.dart';
+import '../../../core/utils/app_strings.dart';
+import '../../../core/widgets/custom_button.dart';
 import '../../blocs/home_bloc/home_bloc.dart';
 import 'custom_header_btn.dart';
-import 'package:universal_html/html.dart' as html;
-import 'package:universal_html/html.dart' as html;
 
 class HorizontalHeaders extends StatelessWidget {
   const HorizontalHeaders({super.key});
@@ -18,32 +19,22 @@ class HorizontalHeaders extends StatelessWidget {
       builder: (context, state) {
         return Row(
           children: [
-            TextButton(
-              onPressed: () {
-                html.window.open(
-                    "https://drive.google.com/file/d/1eVn4wz77EOKSvjKxAMWieXAhOExszoU6/view?usp=sharing",
-                    '_blank');
-              },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 26,
-                ),
-                child: Text(
-                  "CV",
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+            ...List.generate(
+              AppBarHeaders.values.length,
+              (index) => CustomHeaderBtn(headerIndex: index),
             ),
-            Row(
-              children: List.generate(
-                AppBarHeaders.values.length,
-                (index) => CustomHeaderBtn(headerIndex: index),
-              ),
+            const SizedBox(width: 16),
+            CustomButton(
+              label: AppStrings.downloadCv,
+              icon: Icons.download_rounded,
+              borderColor: AppColors.border,
+              height: 44,
+              width: 168,
+              onPressed: () {
+                FirebaseService.instance
+                    .logLinkClick('Download CV', AppStrings.cvUrl);
+                html.window.open(AppStrings.cvUrl, '_blank');
+              },
             ),
           ],
         );

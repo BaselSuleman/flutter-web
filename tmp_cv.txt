@@ -1,0 +1,63 @@
+‏Bassel Hashem Suleman
+‏Software Engineer Dubai, UAE | +971-557447560 | linkedin.com/in/bassel-sulieman-92b19b168 | basselsuleman1997@gmial.com
+
+Summary
+Senior Flutter Developer with 6+ years of experience designing and developing high-performance mobile applications using the Flutter framework. Strong expertise in Dart, modern state management solutions (Bloc, GetX, Provider), and clean coding practices. Proven ability to collaborate with product managers, designers, and cross-functional teams to deliver scalable, user-centric mobile solutions. Experienced in REST API integrations, performance optimization, testing, and publishing applications to the Google Play Store and Apple App Store. 
+
+‏CORE COMPETENCIES
+
+‏	•	Flutter Mobile Application Development
+‏	•	Clean Architecture & MVVM
+‏	•	State Management: Bloc, Provider, GetX
+‏	•	RESTful API & Third-Party Integrations
+‏	•	Performance Optimization & Scalability
+‏	•	Testing, Debugging & Code Reviews
+‏	•	Agile / Scrum Collaboration
+	•	App Store & Google Play Deployment
+
+Work Experience
+
+Nano Health Suite										  UAE , Dubai
+‏Senior Flutter Developer.                                                                                                                                       2022 –Present 
+
+‏	•	Designed and developed 3+ high-performance Flutter mobile applications, focusing on scalability, responsiveness, and user experience.
+‏	•	Collaborated closely with product managers and UI/UX designers within cross-functional teams (4–6 members) to define application features, workflows, and user journeys.
+‏	•	Wrote clean and maintainable Dart code following industry best practices and coding standards across medium-sized production codebases.
+‏	•	Integrated RESTful APIs and 4–6 third-party services, including Stripe, to enable secure digital payments and enhance application functionality.
+‏	•	Performed comprehensive testing and debugging, reducing production issues and crashes by approximately 15–20%.
+‏	•	Optimized applications for multiple devices and screen sizes across iOS and Android platforms, improving overall performance and responsiveness.
+‏	•	Participated in regular code reviews, contributing to knowledge sharing and maintaining high code quality standards.
+‏	•	Successfully released and maintained production applications on the Apple App Store and Google Play Store, managing updates and feature releases.
+
+
+
+BigBang	Syria, Damascus
+Flutter Developer	2022 -2022  
+‏	•	Led the design and development of 3–4 Flutter mobile applications, delivering scalable, production-ready solutions across healthcare, e-commerce, and service domains.
+‏	•	Worked closely with stakeholders, UI/UX designers, and backend developers (teams of 4–7 members) to translate business requirements into robust mobile features.
+‏	•	Applied advanced state management solutions (Bloc, Provider, GetX) to efficiently manage complex application states.
+‏	•	Improved application speed, memory usage, and scalability, resulting in approximately 15–20% performance improvements and better user satisfaction.
+‏	•	Conducted regular code reviews, enforced coding standards, and mentored 1–2 junior developers to ensure consistent code quality.
+‏	•	Utilized Git and Agile workflows for version control, sprint planning, and continuous process improvement.
+	•	Delivered multiple applications successfully published on the Google Play Store and Apple App Store.
+
+‏Education
+- Bachelor’s Degree, Graduation Year (2022), Information Technology Engineering, Damascus-Syria.
+
+Technical skills
+‏	•	Languages & Frameworks: Dart, Flutter
+‏	•	State Management: Bloc, Provider, GetX
+‏	•	APIs & Integrations: RESTful APIs, Third-Party SDKs
+‏	•	Tools & Platforms: Git, Azure DevOps, GitLab, Android, iOS, Flutter Web
+‏	•	Testing & Debugging: Unit Testing, Manual Testing
+
+Soft Skills 
+
+	•	Problem-solving, teamwork, communication, decision-making, attention to detail, ability to work under pressure, time management, drive, and initiative.
+
+Languages
+Arabic: Native            English: Advanced
+Certificates & Awards
+‏	•	Introduction to iOS Mobile Application Development
+‏	•	Programming Fundamentals in Swift
+	•	Create the User Interface with Swift UI

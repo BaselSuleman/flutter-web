@@ -4,6 +4,10 @@ import 'app_assets.dart';
 
 abstract class AppConstants {
   static const double appBarHeight = 80;
+
+  /// Content frame cap. Below this the layout uses responsive gutters; only on
+  /// genuinely ultra-wide / 4K screens is content centered within this width.
+  static const double maxContentWidth = 1728;
   static const List<CustomService> services = [
     CustomService(
       service: 'Flutter',
@@ -50,7 +54,7 @@ abstract class AppConstants {
     Project(
       name: 'Dawaa24',
       description:
-          'Medical app that seamlessly connects you to an extensive range of products, essential medications, and nearbypharmacies. Easily pay online The app integrates Stripe for secure payments and Agora for real-time chat, video, andvoice call functionalities, ensuring a smooth and ecient user experience.',
+          'Medical app that seamlessly connects you to an extensive range of products, essential medications, and nearby pharmacies. The app integrates Stripe for secure online payments and Agora for real-time chat, video, and voice calls, ensuring a smooth and efficient user experience.',
       appStore: "https://apps.apple.com/kz/app/dawaa-24/id6503694719",
       googlePlay:
           "https://play.google.com/store/apps/details?id=com.nano.dawa&hl=en",
@@ -61,9 +65,9 @@ abstract class AppConstants {
       ],
     ),
     Project(
-      name: 'Takaful Member ',
+      name: 'Takaful Member',
       description:
-          'ABNIC provides specially structured medical insurance plans to meet the specific needs of corporate organizations and individuals in the UAE. Our plans are specifically designed to increase the cost of medical treatment and to protect individuals and their families against Abu Dhabi (HAAD) and the Health Authority of Dubai Health Authority (DHA). We are committed to providing you access to the best medical facilities and help you get back on the road to recovery.',
+          'ABNIC provides specially structured medical insurance plans to meet the needs of corporate organizations and individuals in the UAE. Plans cover the cost of medical treatment and protect individuals and their families, in compliance with the Health Authority of Abu Dhabi (HAAD) and the Dubai Health Authority (DHA), with access to the best medical facilities on the road to recovery.',
       appStore: "https://apps.apple.com/us/app/abnic-health-vault/id1491122963",
       googlePlay:
           "https://play.google.com/store/apps/details?id=adntc.mamberapp.net",
@@ -76,7 +80,7 @@ abstract class AppConstants {
     Project(
       name: 'iZone Solutions',
       description:
-          'Ticketing System for iZone Company to make service request easiest and track ticket progress from creation to completion with Real-time notifications.',
+          'Ticketing system for iZone Company that makes service requests easy and tracks ticket progress from creation to completion, with real-time notifications.',
       appStore:
           "https://play.google.com/store/apps/details?id=com.izone.ticketing_system_izon",
       googlePlay:
@@ -103,7 +107,7 @@ abstract class AppConstants {
     Project(
       name: 'المحطة لخطوط النقل',
       description:
-          'Al-Mahatta is an Iraqi app for organizing student transport with safe, reliable trips, schedules, and tracking ,is a student transport app offering safe rides, schedules, and live tracking.',
+          'Al-Mahatta is an Iraqi student transport app offering safe, reliable rides with trip schedules and live tracking.',
       googlePlay:
           "https://play.google.com/store/apps/details?id=app.technolanes.the_station",
       appStore: "https://apps.apple.com/us/app/%D8%A7%D9%84%D9%85%D8%AD%D8%B7%D8%A9-%D9%84%D8%AE%D8%B7%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D9%82%D9%84/id6756845638",
@@ -117,7 +121,7 @@ abstract class AppConstants {
       name: 'Quick Order',
       appStore: "https://apps.apple.com/us/app/quick-order-app/id6444898814",
       description:
-          'Quick Order is a revolutionary mobile application designed to streamline the process of managing pharmaceutical inventory and purchasing for pharmacies',
+          'Quick Order is a mobile application that streamlines pharmaceutical inventory management and purchasing for pharmacies.',
       googlePlay:
           "https://play.google.com/store/apps/details?id=pharma.link.app",
       imageUrl: [

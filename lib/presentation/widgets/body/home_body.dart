@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/utils/app_constants.dart';
 import '../../../core/utils/app_extensions.dart';
+import '../../../core/widgets/scroll_reveal.dart';
 import '../../blocs/home_bloc/home_bloc.dart';
 import '../app_bar/vertical_headers_builder.dart';
 import 'about_me/about_me_section.dart';
@@ -93,24 +95,35 @@ class _HomeBodyState extends State<HomeBody> {
           }
         }
       },
-      child: Stack(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.width * .08),
-            child: SingleChildScrollView(
+      child: ScrollControllerProvider(
+        controller: _controller,
+        child: Stack(
+          children: [
+            SingleChildScrollView(
               controller: _controller,
-              child: Column(
-                children: [
-                  IntroSection(key: introKey),
-                  AboutMeSection(key: aboutKey),
-                  ProjectsSection(key: projectKey),
-                  ContactSection(key: contactKey),
-                ],
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppConstants.maxContentWidth,
+                  ),
+                  child: Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: context.hPadding),
+                    child: Column(
+                      children: [
+                        IntroSection(key: introKey),
+                        AboutMeSection(key: aboutKey),
+                        ProjectsSection(key: projectKey),
+                        ContactSection(key: contactKey),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-          const VerticalHeadersBuilder(),
-        ],
+            const VerticalHeadersBuilder(),
+          ],
+        ),
       ),
     );
   }

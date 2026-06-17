@@ -14,8 +14,14 @@ void main() async {
   Bloc.observer = MyBlocObserver();
 
   try {
-    // 2. Load environment variables
-    // await dotenv.load(fileName: ".env");
+    // 2. Load environment variables (used by the contact form's SMTP creds).
+    //    Optional: a missing/empty .env must never crash startup — the contact
+    //    form degrades gracefully without credentials.
+    try {
+      await dotenv.load(fileName: ".env");
+    } catch (e) {
+      print("Optional .env not loaded (contact form will be disabled): $e");
+    }
 
     // 3. Initialize Firebase
     await Firebase.initializeApp(

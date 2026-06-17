@@ -1,11 +1,11 @@
 {
-    "name": "Bassel Suleman",
+    "name": "Bassel Suleman · Flutter Developer",
     "short_name": "Bassel Suleman",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0A0F",
+    "theme_color": "#0A0A0F",
+    "description": "Senior mobile & web developer and designer crafting premium Flutter and iOS applications.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

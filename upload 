@@ -4,7 +4,7 @@ cd build/web
 
 git init
 git add .
-git commit -m "deploy"
+git commit -m "update CV"
 
 git branch -M deploy
 git remote add origin https://github.com/BaselSuleman/flutter-web.git

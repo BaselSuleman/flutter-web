@@ -6,6 +6,7 @@ import 'package:mailer/smtp_server.dart';
 import '../../../../core/services/firebase_service.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
+import '../../../../core/utils/social_links.dart';
 import '../../../../core/widgets/custom_button.dart';
 
 class ContactForm extends StatefulWidget {
@@ -16,21 +17,14 @@ class ContactForm extends StatefulWidget {
 }
 
 class _ContactFormState extends State<ContactForm> {
-  late GlobalKey<FormState> _formKey;
-  late TextEditingController _emailController;
-  late TextEditingController _messageController;
-  late TextEditingController _nameController;
-  late TextEditingController _subjectController;
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _messageController = TextEditingController();
+  final _nameController = TextEditingController();
+  final _subjectController = TextEditingController();
 
-  @override
-  void initState() {
-    super.initState();
-    _formKey = GlobalKey();
-    _emailController = TextEditingController();
-    _messageController = TextEditingController();
-    _nameController = TextEditingController();
-    _subjectController = TextEditingController();
-  }
+  bool _sending = false;
+  bool _sent = false;
 
   @override
   void dispose() {
@@ -46,116 +40,61 @@ class _ContactFormState extends State<ContactForm> {
     final String password = dotenv.env['EMAIL_PASSWORD']!;
 
     final smtpServer = gmail(username, password);
+    // Deliver the message to the portfolio owner with the visitor's details.
     final message = Message()
-      ..from = Address(username, 'Your Name')
-      ..recipients.add(_emailController.text)
-      ..subject = _subjectController.text
-      ..text =
-          'Name: ${_nameController.text}\n\nMessage: ${_messageController.text}';
+      ..from = Address(username, 'Portfolio Contact')
+      ..recipients.add(SocialLinks.gmail)
+      ..headers['Reply-To'] = _emailController.text
+      ..subject = 'Portfolio: ${_subjectController.text}'
+      ..text = 'Name: ${_nameController.text}\n'
+          'Email: ${_emailController.text}\n\n'
+          '${_messageController.text}';
 
+    await send(message, smtpServer);
+  }
+
+  Future<void> _onSubmit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _sending = true);
     try {
-      await send(message, smtpServer);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Email sent successfully!')),
-      );
+      await _sendEmail();
+      FirebaseService.instance.logWebsiteVisit(email: _emailController.text);
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _sent = true;
+      });
+      _showToast('Message sent — thanks for reaching out!', isError: false);
+      _formKey.currentState?.reset();
+      _nameController.clear();
+      _emailController.clear();
+      _subjectController.clear();
+      _messageController.clear();
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) setState(() => _sent = false);
+      });
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send email: $e')),
-      );
+      if (!mounted) return;
+      setState(() => _sending = false);
+      _showToast('Could not send right now. Please email me directly.',
+          isError: true);
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
-        color: AppColors.primaryLight.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: AppColors.primaryColor.withOpacity(0.1),
-          width: 1,
-        ),
-      ),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  void _showToast(String text, {required bool isError}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.surface,
+        content: Row(
           children: [
-            Text(
-              'Send a Message',
-              style: AppStyles.s24.copyWith(fontWeight: FontWeight.bold),
+            Icon(
+              isError ? Icons.error_outline : Icons.check_circle_outline,
+              color: isError ? const Color(0xFFF87171) : const Color(0xFF34D399),
             ),
-            const SizedBox(height: 24),
-            TextFormField(
-              controller: _nameController,
-              style: AppStyles.s14.copyWith(color: Colors.white),
-              decoration: const InputDecoration(
-                labelText: 'Name',
-                prefixIcon: Icon(Icons.person_outline, size: 20),
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter your name';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _emailController,
-              style: AppStyles.s14.copyWith(color: Colors.white),
-              decoration: const InputDecoration(
-                labelText: 'E-mail',
-                prefixIcon: Icon(Icons.email_outlined, size: 20),
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter your email';
-                } else if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(value)) {
-                  return 'Please enter a valid email address';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _subjectController,
-              style: AppStyles.s14.copyWith(color: Colors.white),
-              decoration: const InputDecoration(
-                labelText: 'Subject',
-                prefixIcon: Icon(Icons.subject_outlined, size: 20),
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter a subject';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _messageController,
-              maxLines: 5,
-              style: AppStyles.s14.copyWith(color: Colors.white),
-              decoration: const InputDecoration(
-                labelText: 'Type a message here...',
-                alignLabelWithHint: true,
-              ),
-            ),
-            const SizedBox(height: 32),
-            CustomButton(
-              label: 'Send Message',
-              icon: Icons.send_rounded,
-              onPressed: () {
-                if (_formKey.currentState?.validate() ?? false) {
-                  _sendEmail();
-                  FirebaseService.instance
-                      .logWebsiteVisit(email: _emailController.text);
-                }
-              },
-              backgroundColor: AppColors.primaryColor,
-              width: double.infinity,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(text, style: AppStyles.s14.copyWith(color: AppColors.white)),
             ),
           ],
         ),
@@ -163,4 +102,98 @@ class _ContactFormState extends State<ContactForm> {
     );
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.glass,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: AutofillGroup(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Send a message',
+                style: AppStyles.s24.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 22),
+              TextFormField(
+                controller: _nameController,
+                style: AppStyles.s16.copyWith(color: Colors.white),
+                textInputAction: TextInputAction.next,
+                textCapitalization: TextCapitalization.words,
+                autofillHints: const [AutofillHints.name],
+                decoration: const InputDecoration(
+                  labelText: 'Name',
+                  prefixIcon: Icon(Icons.person_outline, size: 20),
+                ),
+                validator: (v) =>
+                    (v == null || v.trim().isEmpty) ? 'Please enter your name' : null,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _emailController,
+                style: AppStyles.s16.copyWith(color: Colors.white),
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.email],
+                decoration: const InputDecoration(
+                  labelText: 'E-mail',
+                  prefixIcon: Icon(Icons.email_outlined, size: 20),
+                ),
+                validator: (v) {
+                  if (v == null || v.isEmpty) return 'Please enter your email';
+                  if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(v)) {
+                    return 'Please enter a valid email address';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _subjectController,
+                style: AppStyles.s16.copyWith(color: Colors.white),
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(
+                  labelText: 'Subject',
+                  prefixIcon: Icon(Icons.subject_outlined, size: 20),
+                ),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'Please enter a subject'
+                    : null,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _messageController,
+                maxLines: 5,
+                style: AppStyles.s16.copyWith(color: Colors.white),
+                decoration: const InputDecoration(
+                  labelText: 'Your message',
+                  alignLabelWithHint: true,
+                  helperText: 'Tell me a bit about your project or idea.',
+                ),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'Please write a short message'
+                    : null,
+              ),
+              const SizedBox(height: 28),
+              CustomButton(
+                label: _sent ? 'Message Sent' : 'Send Message',
+                icon: _sent ? Icons.check_rounded : Icons.send_rounded,
+                isLoading: _sending,
+                onPressed: _onSubmit,
+                backgroundColor: AppColors.primaryColor,
+                width: double.infinity,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
