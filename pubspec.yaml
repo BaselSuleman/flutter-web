@@ -10,7 +10,6 @@ environment:
   sdk: ">=2.19.2 <3.0.0"
 
 dependencies:
-  auto_size_text: ^3.0.0
   cached_network_image: ^3.2.3
   cupertino_icons: ^1.0.2
   equatable: ^2.0.5
@@ -48,8 +47,14 @@ flutter:
   uses-material-design: true
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/
-    - assets/apps/
+    # Only the files the app actually renders are bundled (the originals in
+    # assets/apps and the unused portraits stay out of the web build).
+    - assets/images/portrait.webp
+    - assets/images/flutter.svg
+    - assets/images/swift.svg
+    - assets/images/syria.svg
+    - assets/images/uae.svg
+    - assets/shots/
     - .env
 
   fonts:

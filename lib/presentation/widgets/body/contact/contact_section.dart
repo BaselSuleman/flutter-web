@@ -1,68 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/utils/app_enums.dart';
-import 'package:portfolio/core/utils/app_extensions.dart';
 
-import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_extensions.dart';
 import '../../../../core/utils/app_strings.dart';
-import '../../../../core/utils/app_styles.dart';
 import '../../../../core/widgets/scroll_reveal.dart';
+import '../../common/content_frame.dart';
 import '../../common/section_header.dart';
 import 'contact_form.dart';
 import 'contact_intro.dart';
+import 'footer.dart';
 
+/// Contact: direct lines beside the message form, closed by the footer.
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final bool isWide = context.width > DeviceType.ipad.getMaxWidth();
+    const intro = RevealOnScroll(child: ContactIntro());
+    const form = RevealOnScroll(
+      delay: Duration(milliseconds: 120),
+      child: ContactForm(),
+    );
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 80, bottom: 32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const RevealOnScroll(
-            child: SectionHeader(
-              eyebrow: 'Contact',
-              title: AppStrings.contactWithMe,
-              subtitle: AppStrings.contactMsg,
-              maxSubtitleWidth: 620,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ContentFrame(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SectionHeader(
+                index: '05',
+                eyebrow: AppStrings.contactWithMe,
+                title: AppStrings.contactHeadline,
+                subtitle: AppStrings.contactMsg,
+                maxTitleWidth: 900,
+              ),
+              SizedBox(height: context.isMobile ? 40 : 72),
+              if (context.isDesktop)
+                const Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 5, child: intro),
+                    SizedBox(width: 72),
+                    Expanded(flex: 6, child: form),
+                  ],
+                )
+              else ...[
+                intro,
+                const SizedBox(height: 44),
+                form,
+              ],
+            ],
           ),
-          const SizedBox(height: 48),
-          RevealOnScroll(
-            delay: const Duration(milliseconds: 100),
-            child: isWide
-                ? const Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 5, child: ContactIntro()),
-                      SizedBox(width: 48),
-                      Expanded(flex: 6, child: ContactForm()),
-                    ],
-                  )
-                : const Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ContactIntro(),
-                      SizedBox(height: 36),
-                      ContactForm(),
-                    ],
-                  ),
-          ),
-          const SizedBox(height: 72),
-          Divider(color: AppColors.border, height: 1),
-          const SizedBox(height: 24),
-          Center(
-            child: Text(
-              '© 2026 ${AppStrings.developerName} · Designed & built with Flutter',
-              style: AppStyles.s14.copyWith(color: AppColors.lowPriority),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ],
-      ),
+        ),
+        SizedBox(height: context.isMobile ? 72 : 120),
+        const Footer(),
+      ],
     );
   }
 }

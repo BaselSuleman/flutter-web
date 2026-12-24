@@ -1,65 +1,86 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/app_extensions.dart';
 import '../../../core/utils/app_styles.dart';
+import '../../../core/widgets/scroll_reveal.dart';
+import '../../../core/widgets/text_reveal.dart';
 
-/// Consistent section heading: a small gradient eyebrow label, a bold title,
-/// and an optional supporting line. Used by About / Projects / Contact.
+/// Numbered eyebrow used above section titles: `02 ── EXPERTISE`.
+class SectionLabel extends StatelessWidget {
+  const SectionLabel({super.key, required this.label, this.index});
+
+  final String label;
+  final String? index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (index != null) ...[
+          Text(
+            index!,
+            style: AppStyles.label.copyWith(color: AppColors.signal),
+          ),
+          const SizedBox(width: 12),
+        ],
+        Container(width: 32, height: 1, color: AppColors.borderStrong),
+        const SizedBox(width: 12),
+        Flexible(child: Text(label.toUpperCase(), style: AppStyles.label)),
+      ],
+    );
+  }
+}
+
+/// Consistent section heading: a numbered label, a large title that reveals
+/// word by word, and an optional supporting line.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
     required this.eyebrow,
     required this.title,
+    this.index,
     this.subtitle,
-    this.center = false,
-    this.maxSubtitleWidth = 640,
+    this.maxTitleWidth = 820,
+    this.maxSubtitleWidth = 620,
   });
 
   final String eyebrow;
   final String title;
+  final String? index;
   final String? subtitle;
-  final bool center;
+  final double maxTitleWidth;
   final double maxSubtitleWidth;
 
   @override
   Widget build(BuildContext context) {
-    final cross =
-        center ? CrossAxisAlignment.center : CrossAxisAlignment.start;
-    final textAlign = center ? TextAlign.center : TextAlign.start;
-
     return Column(
-      crossAxisAlignment: cross,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 28,
-              height: 2,
-              decoration: BoxDecoration(
-                gradient: AppColors.brandGradientHorizontal,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Text(eyebrow.toUpperCase(), style: AppStyles.eyebrow),
-          ],
+        RevealOnScroll(
+          offset: const Offset(-16, 0),
+          child: SectionLabel(label: eyebrow, index: index),
         ),
-        const SizedBox(height: 14),
-        Text(
-          title,
-          style: AppStyles.s32,
-          textAlign: textAlign,
+        SizedBox(height: context.isMobile ? 18 : 26),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxTitleWidth),
+          child: WordsReveal(
+            text: title,
+            header: true,
+            style: AppStyles.heading(context.fluid(32, 60)),
+          ),
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxSubtitleWidth),
-            child: Text(
-              subtitle!,
-              style: AppStyles.s17.copyWith(color: AppColors.lowPriority),
-              textAlign: textAlign,
-              softWrap: true,
+          SizedBox(height: context.isMobile ? 16 : 22),
+          RevealOnScroll(
+            delay: const Duration(milliseconds: 200),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxSubtitleWidth),
+              child: Text(
+                subtitle!,
+                style: context.isMobile ? AppStyles.s17 : AppStyles.s18,
+              ),
             ),
           ),
         ],

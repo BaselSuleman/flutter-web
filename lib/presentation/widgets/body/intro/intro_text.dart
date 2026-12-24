@@ -1,108 +1,45 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_enums.dart';
 import '../../../../core/utils/app_extensions.dart';
+import '../../../../core/utils/app_motion.dart';
 import '../../../../core/utils/app_strings.dart';
 import '../../../../core/utils/app_styles.dart';
+import '../../../../core/widgets/text_reveal.dart';
 import '../../../../core/widgets/typewriter_text.dart';
 import 'intro_actions.dart';
 
-class IntroText extends StatelessWidget {
+/// Hero copy: greeting, the name at display scale, the rotating role, the
+/// introduction and the calls to action — choreographed as one entrance that
+/// starts just after the first frame.
+class IntroText extends StatefulWidget {
   const IntroText({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    // isMobile drives stacked/centered layout (matches IntroSection's switch);
-    // isCompact drives smaller type until there's desktop room.
-    final bool isMobile = context.width < DeviceType.ipad.getMaxWidth();
-    final bool isCompact =
-        context.width < DeviceType.smallScreenLaptop.getMaxWidth();
-    final CrossAxisAlignment cross =
-        isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start;
-
-    return Column(
-      crossAxisAlignment: cross,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const _AvailabilityBadge(),
-        const SizedBox(height: 24),
-        Text(
-          AppStrings.helloIM,
-          style: isCompact
-              ? AppStyles.s16.copyWith(
-                  color: AppColors.lightColor, fontWeight: FontWeight.w400)
-              : AppStyles.s24.copyWith(
-                  color: AppColors.lightColor, fontWeight: FontWeight.w400),
-          textAlign: _align(isMobile),
-        ),
-        const SizedBox(height: 6),
-        ShaderMask(
-          shaderCallback: (bounds) =>
-              AppColors.brandGradientHorizontal.createShader(bounds),
-          child: Text(
-            AppStrings.developerName,
-            style: (isCompact ? AppStyles.s32 : AppStyles.s52).copyWith(
-              color: Colors.white,
-              fontSize: isCompact ? 40 : 66,
-            ),
-            textAlign: _align(isMobile),
-            softWrap: true,
-          ),
-        ),
-        const SizedBox(height: 14),
-        // Rotating role with typewriter effect
-        Align(
-          alignment: isMobile ? Alignment.center : Alignment.centerLeft,
-          child: TypewriterText(
-            words: AppStrings.roles,
-            style: (isCompact ? AppStyles.s24 : AppStyles.s32).copyWith(
-              color: AppColors.primaryLightAccent,
-              fontWeight: FontWeight.w600,
-              fontSize: isCompact ? 22 : 30,
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        SizedBox(
-          width: isMobile ? double.infinity : context.width / 2.6,
-          child: Text(
-            AppStrings.introMsg,
-            style: isCompact ? AppStyles.s16 : AppStyles.s18,
-            textAlign: _align(isMobile),
-            softWrap: true,
-          ),
-        ),
-        const SizedBox(height: 34),
-        const IntoActions(),
-      ],
-    );
-  }
-
-  TextAlign _align(bool isMobile) =>
-      isMobile ? TextAlign.center : TextAlign.start;
+  State<IntroText> createState() => _IntroTextState();
 }
 
-/// "Available for new projects" pill with a pulsing status dot.
-class _AvailabilityBadge extends StatefulWidget {
-  const _AvailabilityBadge();
-
-  @override
-  State<_AvailabilityBadge> createState() => _AvailabilityBadgeState();
-}
-
-class _AvailabilityBadgeState extends State<_AvailabilityBadge>
+class _IntroTextState extends State<IntroText>
     with SingleTickerProviderStateMixin {
   late final AnimationController _ac = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1600),
+    duration: const Duration(milliseconds: 1900),
   );
+  bool _started = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    if (!reduce && !_ac.isAnimating) _ac.repeat();
+    if (_started) return;
+    _started = true;
+    if (context.reduceMotion) {
+      _ac.value = 1;
+    } else {
+      // Let the HTML loader finish fading before the entrance begins.
+      Future.delayed(const Duration(milliseconds: 350), () {
+        if (mounted) _ac.forward();
+      });
+    }
   }
 
   @override
@@ -111,60 +48,141 @@ class _AvailabilityBadgeState extends State<_AvailabilityBadge>
     super.dispose();
   }
 
+  Animation<double> _part(double start, double end) => CurvedAnimation(
+        parent: _ac,
+        curve: Interval(start, end, curve: AppMotion.out),
+      );
+
+  /// Fade + rise for the supporting elements.
+  Widget _rise(Animation<double> animation, Widget child) {
+    return FadeTransition(
+      opacity: animation,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.35),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    const green = Color(0xFF34D399);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.04),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 10,
-            height: 10,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                AnimatedBuilder(
-                  animation: _ac,
-                  builder: (context, _) {
-                    final v = _ac.value;
-                    return Container(
-                      width: 10 + v * 8,
-                      height: 10 + v * 8,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: green.withOpacity((1 - v) * 0.5),
-                      ),
-                    );
-                  },
-                ),
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: green,
+    final bool mobile = context.isMobile;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // The longest name line is ~4.4em wide; size it to fill the column.
+        final double nameSize =
+            (constraints.maxWidth / 4.4).clamp(56.0, 136.0);
+        final TextStyle nameStyle =
+            AppStyles.display(nameSize).copyWith(height: 1.02);
+        final double roleSize = context.fluid(19, 28);
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _rise(
+              _part(0, 0.45),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(
+                      color: AppColors.signal,
+                      shape: BoxShape.circle,
+                    ),
                   ),
+                  const SizedBox(width: 12),
+                  Text(
+                    AppStrings.helloIM.toUpperCase(),
+                    style: AppStyles.label.copyWith(color: AppColors.lightColor),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: mobile ? 18 : 22),
+            Semantics(
+              header: true,
+              label: AppStrings.developerName,
+              child: ExcludeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: MaskReveal(
+                        animation: _part(0.04, 0.6),
+                        child: Text(AppStrings.firstName, style: nameStyle),
+                      ),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: MaskReveal(
+                        animation: _part(0.12, 0.68),
+                        child: ShaderMask(
+                          blendMode: BlendMode.srcIn,
+                          shaderCallback: (bounds) =>
+                              AppColors.textGradient.createShader(bounds),
+                          child: Text(AppStrings.lastName, style: nameStyle),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            AppStrings.availability,
-            style: AppStyles.s14.copyWith(
-              color: AppColors.lightColor,
-              fontWeight: FontWeight.w500,
+            SizedBox(height: mobile ? 22 : 30),
+            _rise(
+              _part(0.32, 0.8),
+              // Fixed height: the typewriter must never shift what follows.
+              SizedBox(
+                height: roleSize * 1.5,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: mobile ? 24 : 40,
+                      height: 1.5,
+                      color: AppColors.primaryLightAccent,
+                    ),
+                    SizedBox(width: mobile ? 12 : 16),
+                    Flexible(
+                      child: TypewriterText(
+                        words: AppStrings.roles,
+                        cursorColor: AppColors.signal,
+                        style: AppStyles.heading(roleSize).copyWith(
+                          color: AppColors.textPrimary,
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ],
-      ),
+            SizedBox(height: mobile ? 20 : 26),
+            _rise(
+              _part(0.42, 0.9),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Text(
+                  AppStrings.introMsg,
+                  style: mobile ? AppStyles.s17 : AppStyles.s18,
+                ),
+              ),
+            ),
+            SizedBox(height: mobile ? 32 : 40),
+            _rise(_part(0.52, 1), const IntroActions()),
+          ],
+        );
+      },
     );
   }
 }

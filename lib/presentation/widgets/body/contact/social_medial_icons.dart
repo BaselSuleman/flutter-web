@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:universal_html/html.dart' as html;
-import 'package:portfolio/core/services/firebase_service.dart';
 
 import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_motion.dart';
 import '../../../../core/utils/app_styles.dart';
+import '../../../../core/utils/link_opener.dart';
 import '../../../../core/utils/social_links.dart';
 import '../../../../core/widgets/hover_builder.dart';
+import '../../../../core/widgets/magnetic.dart';
 
 class SocialMediaIcons extends StatelessWidget {
   const SocialMediaIcons({super.key});
@@ -19,6 +20,10 @@ class SocialMediaIcons extends StatelessWidget {
       runSpacing: 12,
       children: [
         SocialMediaIconBtn(
+            icon: FontAwesomeIcons.linkedinIn,
+            link: SocialLinks.linkedin,
+            label: 'LinkedIn'),
+        SocialMediaIconBtn(
             icon: FontAwesomeIcons.facebookF,
             link: SocialLinks.facebook,
             label: 'Facebook'),
@@ -26,15 +31,12 @@ class SocialMediaIcons extends StatelessWidget {
             icon: FontAwesomeIcons.instagram,
             link: SocialLinks.instagram,
             label: 'Instagram'),
-        SocialMediaIconBtn(
-            icon: FontAwesomeIcons.linkedinIn,
-            link: SocialLinks.linkedin,
-            label: 'LinkedIn'),
       ],
     );
   }
 }
 
+/// Round social link: magnetic, and inverts to a light fill under the pointer.
 class SocialMediaIconBtn extends StatelessWidget {
   const SocialMediaIconBtn(
       {super.key, required this.icon, this.link, this.label});
@@ -47,60 +49,51 @@ class SocialMediaIconBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: label ?? '',
-      child: Semantics(
-        button: true,
-        label: label,
-        child: _buildButton(),
+      child: Magnetic(
+        child: HoverBuilder(
+          semanticLabel: label,
+          onTap: () {
+            if (link != null) LinkOpener.open(label ?? link!, link!);
+          },
+          builder: (context, hovered) {
+            return AnimatedContainer(
+              duration: AppMotion.base,
+              curve: AppMotion.out,
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: hovered ? AppColors.textPrimary : AppColors.glass,
+                border: Border.all(
+                  color: hovered ? AppColors.textPrimary : AppColors.borderStrong,
+                ),
+              ),
+              child: Icon(
+                icon,
+                color: hovered ? AppColors.scaffoldColor : AppColors.textPrimary,
+                size: 19,
+              ),
+            );
+          },
+        ),
       ),
-    );
-  }
-
-  Widget _buildButton() {
-    return HoverBuilder(
-      onTap: () {
-        FirebaseService.instance.logLinkClick(link ?? 'Unknown Link', link ?? '');
-        if (link != null) html.window.open(link!, '_blank');
-      },
-      builder: (context, hovered) {
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          width: 48,
-          height: 48,
-          transform: hovered
-              ? (Matrix4.identity()..translate(0.0, -3.0))
-              : Matrix4.identity(),
-          decoration: BoxDecoration(
-            gradient: hovered ? AppColors.brandGradient : null,
-            color: hovered ? null : AppColors.glass,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: hovered
-                  ? AppColors.primaryColor.withOpacity(0.6)
-                  : AppColors.border,
-            ),
-          ),
-          child: Icon(
-            icon,
-            color: hovered ? AppColors.white : AppColors.primaryLightAccent,
-            size: 20,
-          ),
-        );
-      },
     );
   }
 }
 
-/// Tappable contact row (email / phone) with a leading icon tile.
+/// Tappable contact line (email / phone) in a ruled list: a leading icon, the
+/// value, and an arrow that slides in on hover.
 class _ContactRow extends StatelessWidget {
   const _ContactRow({
     required this.label,
     required this.onTap,
+    required this.semanticLabel,
     this.materialIcon,
     this.svgIcon,
   });
 
   final String label;
+  final String semanticLabel;
   final VoidCallback onTap;
   final IconData? materialIcon;
   final String? svgIcon;
@@ -109,41 +102,65 @@ class _ContactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return HoverBuilder(
       onTap: onTap,
+      semanticLabel: semanticLabel,
       builder: (context, hovered) {
         return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          padding: const EdgeInsets.all(10),
-          margin: const EdgeInsets.only(bottom: 10),
+          duration: AppMotion.base,
+          curve: AppMotion.out,
+          padding: EdgeInsets.only(
+            top: 16,
+            bottom: 16,
+            left: hovered ? 8 : 0,
+          ),
           decoration: BoxDecoration(
-            color: hovered ? AppColors.glassStrong : Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: hovered ? AppColors.primaryColor.withOpacity(0.4) : AppColors.border,
+            border: Border(
+              top: BorderSide(
+                color: hovered
+                    ? AppColors.primaryLightAccent.withValues(alpha: 0.7)
+                    : AppColors.border,
+              ),
             ),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.primaryColor.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(10),
-                ),
+              SizedBox(
+                width: 26,
                 child: svgIcon != null
                     ? SvgPicture.asset(svgIcon!, width: 22, height: 22)
-                    : Icon(materialIcon,
-                        color: AppColors.primaryLightAccent, size: 20),
+                    : Icon(
+                        materialIcon,
+                        color: AppColors.primaryLightAccent,
+                        size: 20,
+                      ),
               ),
-              const SizedBox(width: 14),
-              Text(
-                label,
-                style: AppStyles.s16.copyWith(
-                  color: hovered ? AppColors.white : AppColors.lightColor,
-                  fontWeight: FontWeight.w500,
+              const SizedBox(width: 16),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    label,
+                    style: AppStyles.s18.copyWith(
+                      color:
+                          hovered ? AppColors.white : AppColors.textPrimary,
+                      height: 1.3,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              AnimatedSlide(
+                duration: AppMotion.base,
+                curve: AppMotion.out,
+                offset: hovered ? Offset.zero : const Offset(-0.3, 0.3),
+                child: AnimatedOpacity(
+                  duration: AppMotion.base,
+                  opacity: hovered ? 1 : 0.35,
+                  child: const Icon(
+                    Icons.arrow_outward_rounded,
+                    size: 20,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
             ],
@@ -161,12 +178,13 @@ class EmailBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ContactRow(
       label: SocialLinks.gmail,
-      materialIcon: Icons.email_outlined,
-      onTap: () {
-        const mailto = 'mailto:${SocialLinks.gmail}';
-        FirebaseService.instance.logLinkClick('Email', mailto);
-        html.window.open(mailto, '_self');
-      },
+      semanticLabel: 'Email ${SocialLinks.gmail}',
+      materialIcon: Icons.mail_outline_rounded,
+      onTap: () => LinkOpener.open(
+        'Email',
+        'mailto:${SocialLinks.gmail}',
+        sameTab: true,
+      ),
     );
   }
 }
@@ -181,12 +199,13 @@ class MobileIconBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ContactRow(
       label: phone,
+      semanticLabel: 'Call $phone',
       svgIcon: icon,
-      onTap: () {
-        final tel = 'tel:${phone.replaceAll(' ', '')}';
-        FirebaseService.instance.logLinkClick('Phone: $phone', tel);
-        html.window.open(tel, '_self');
-      },
+      onTap: () => LinkOpener.open(
+        'Phone: $phone',
+        'tel:${phone.replaceAll(' ', '')}',
+        sameTab: true,
+      ),
     );
   }
 }

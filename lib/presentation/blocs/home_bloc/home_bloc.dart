@@ -16,13 +16,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
   int _appBarHeaderIndex = 0;
   int get appBarHeaderIndex => _appBarHeaderIndex;
+  int _navigationRequests = 0;
 
   FutureOr<void> _changeAppBarHeadersIndex(
     ChangeAppBarHeadersIndex event,
     Emitter<HomeState> emit,
   ) {
     _appBarHeaderIndex = event.index;
-    emit(AppBarHeadersIndexChanged(_appBarHeaderIndex));
+    emit(AppBarHeadersIndexChanged(_appBarHeaderIndex, ++_navigationRequests));
   }
 
   FutureOr<void> _changeAppBarHeadersColorByColor(

@@ -5,9 +5,11 @@ import 'package:mailer/smtp_server.dart';
 
 import '../../../../core/services/firebase_service.dart';
 import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_extensions.dart';
 import '../../../../core/utils/app_styles.dart';
 import '../../../../core/utils/social_links.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/spotlight_card.dart';
 
 class ContactForm extends StatefulWidget {
   const ContactForm({super.key});
@@ -90,7 +92,7 @@ class _ContactFormState extends State<ContactForm> {
           children: [
             Icon(
               isError ? Icons.error_outline : Icons.check_circle_outline,
-              color: isError ? const Color(0xFFF87171) : const Color(0xFF34D399),
+              color: isError ? AppColors.error : AppColors.success,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -104,13 +106,9 @@ class _ContactFormState extends State<ContactForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(
-        color: AppColors.glass,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.border),
-      ),
+    return SpotlightCard(
+      radius: 24,
+      padding: EdgeInsets.all(context.isMobile ? 20 : 32),
       child: AutofillGroup(
         child: Form(
           key: _formKey,
@@ -119,7 +117,7 @@ class _ContactFormState extends State<ContactForm> {
             children: [
               Text(
                 'Send a message',
-                style: AppStyles.s24.copyWith(fontWeight: FontWeight.bold),
+                style: AppStyles.s24,
               ),
               const SizedBox(height: 22),
               TextFormField(
@@ -187,8 +185,9 @@ class _ContactFormState extends State<ContactForm> {
                 icon: _sent ? Icons.check_rounded : Icons.send_rounded,
                 isLoading: _sending,
                 onPressed: _onSubmit,
-                backgroundColor: AppColors.primaryColor,
+                backgroundColor: AppColors.textPrimary,
                 width: double.infinity,
+                magnetic: false,
               ),
             ],
           ),

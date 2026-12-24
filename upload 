@@ -9,3 +9,4 @@ git commit -m "update CV"
 git branch -M deploy
 git remote add origin https://github.com/BaselSuleman/flutter-web.git
 git push -f origin deploy
+ ./deploy.sh "redesigned about section"

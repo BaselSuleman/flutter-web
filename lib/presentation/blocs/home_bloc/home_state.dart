@@ -7,13 +7,18 @@ abstract class HomeState extends Equatable {
 
 class HomeInitial extends HomeState {}
 
+/// The visitor asked to go to a section (nav click, hero CTA…).
 class AppBarHeadersIndexChanged extends HomeState {
   final int index;
 
-  AppBarHeadersIndexChanged(this.index);
+  /// Makes every request a distinct state, so asking for the same section
+  /// twice in a row still scrolls to it.
+  final int requestId;
+
+  AppBarHeadersIndexChanged(this.index, this.requestId);
 
   @override
-  List<Object?> get props => [index];
+  List<Object?> get props => [index, requestId];
 }
 
 class AppBarHeadersAxisChanged extends HomeState {
@@ -25,6 +30,7 @@ class AppBarHeadersAxisChanged extends HomeState {
   List<Object?> get props => [headersAxis];
 }
 
+/// The active section changed because the page was scrolled.
 class AppBarHeadersColorChangedByIndex extends HomeState {
   final int index;
 
